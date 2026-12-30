@@ -1,26 +1,31 @@
 # Unemployment Analysis in India
 
-A Python data-analysis project that explores unemployment data in India using pandas. The current script summarizes the dataset and calculates regional average unemployment rates to identify regions with higher recorded averages.
+A Python data-analysis project exploring estimated unemployment indicators across regions and dates in the supplied India unemployment dataset.
 
 ## Project objectives
 
-- Load and inspect the unemployment dataset.
-- Calculate the overall average estimated unemployment rate.
-- Group records by region and compare average unemployment rates.
-- Identify the ten regions with the highest average rate in the available dataset.
+- Load and validate the unemployment dataset.
+- Clean column names, parse dates, and convert the unemployment-rate field to numeric values.
+- Calculate the overall mean estimated unemployment rate.
+- Compare regional average rates and identify the ten highest.
+- Explore changes in the average rate over time.
 
 ## Tech stack
 
-- Python
-- pandas
+Python · pandas · Matplotlib
 
-## Repository contents
+## Project structure
 
-| File | Description |
+| File / folder | Purpose |
 |---|---|
-| `unemployment_analysis.py` | Script for loading, inspecting, and summarizing the data |
+| `unemployment_analysis.py` | Data loading, cleaning, analysis, and chart generation |
 | `Unemployment in India.csv` | Input dataset |
-| `output.png` | Saved output image |
+| `requirements.txt` | Python dependencies |
+| `outputs/top_10_regions.png` | Generated regional comparison chart |
+| `outputs/unemployment_trend.png` | Generated time-series chart |
+| `output.png` | Previously committed output image |
+
+The two charts in `outputs/` are generated when the script runs.
 
 ## Run locally
 
@@ -42,35 +47,28 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install pandas and run the script:
+Install dependencies and run:
 
 ```bash
-pip install pandas
+pip install -r requirements.txt
 python unemployment_analysis.py
 ```
 
-Keep the CSV file in the same directory as the script, or update the file path in the code.
+Keep `Unemployment in India.csv` in the same directory as the Python script.
 
-## Current analysis
+## Analysis produced
 
-The script currently reports:
+The script prints the cleaned dataset dimensions, date range, overall mean estimated unemployment rate, and the ten regions with the highest average estimated rate.
 
-- Dataset dimensions and column names
-- Mean estimated unemployment rate
-- Ten regions with the highest average estimated unemployment rate
+It also creates:
 
-The README's previously recorded overall average is **11.79%**. Re-run the script against the committed CSV to reproduce and verify this figure.
+1. **Regional comparison:** horizontal bar chart of the ten highest regional averages.
+2. **Time trend:** line chart of the average estimated unemployment rate by date.
 
-## Opportunities to extend the project
+## Interpretation notes
 
-- Clean and standardize column names and missing values.
-- Add time-based trend analysis.
-- Compare rural and urban observations where those fields are available.
-- Create labelled charts with Matplotlib or Seaborn.
-- Explain the dataset's time period, source, and limitations.
-- Add a reproducible requirements file and notebook for deeper exploration.
+The figures describe the records in the supplied dataset and depend on its coverage, definitions, and data quality. They should not be interpreted as current official unemployment statistics or as causal findings. Check the dataset source and time period before using the results in a report.
 
 ## Author
 
-**Bhoomi Jain**  
-GitHub: [@bhoomi990](https://github.com/bhoomi990)
+**Bhoomi Jain** · [GitHub](https://github.com/bhoomi990)
